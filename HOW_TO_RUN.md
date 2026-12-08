@@ -56,7 +56,7 @@ Tested: this folder was copied to a temporary place and the notebook was run the
 
 `ui/` is a local web app for the presentation (Inspect, Compare, Dashboard, How it works, ML vs DL, About). It runs offline and never needs the GPU.
 
-* **Models first (once):** the models are kept in the separate folder `submission_demo_models` (1894 MB of ONNX models: per category `accurate`, `balanced`, `fast-256`; plus 214 MB of ResNet18 type weights). Run `get_models.bat` (or `python get_models.py`) in the repository folder: it downloads them from the GitHub Release and copies the files into `ui\models\` and `ui\data\type\`. Inside the original project folder the script finds them in `cache\` instead.
+* **Models first (once):** the models are kept in the separate folder `submission_demo_models` (1894 MB of ONNX models: per category `accurate`, `balanced`, `fast-256`; plus 214 MB of ResNet18 type weights). Run `get_models.bat` (or `python get_models.py`) in the repository folder: it downloads them from GitHub (branch `models`) and copies the files into `ui\models\` and `ui\data\type\`. Inside the original project folder the script finds them in `cache\` instead.
 * **Start:** double-click `ui\run_demo.bat` and keep the black window open. The browser opens `http://127.0.0.1:8000`.
 * **Environment:** `run_demo.bat` uses a `.venv` next to the `ui` folder if there is one. On a laptop without it, install Python 3.12 and run `ui\setup_demo.bat` once (needs internet once); it creates `ui\.venv_demo` from `ui\requirements_ui.txt`. That second path was prepared but not tested on another machine.
 * **Samples:** without the MVTec folder the gallery shows 35 bundled sample images. With the dataset (see `ui\README.md` for the path setting) it shows all 515 test images.

@@ -44,12 +44,12 @@ flags anything that is not normal. The system:
 | `diagrams_v3/` | Architecture diagrams (PNG + SVG). |
 | `docs/` | Method protocol, viva notes, slide notes, status report, the original notebook README. |
 | `earlier_versions/` | The v1 and v2 notebooks, for reading only. |
-| `get_models.py` / `.bat` | Downloads the trained models from the GitHub Release. |
+| `get_models.py` / `.bat` | Downloads the trained models (branch `models`) and installs them into `ui/`. |
 | `SETUP_AND_RUN.bat` | One-click setup and start of the demo on Windows. |
 | `HOW_TO_RUN.md` | Detailed guide (notebook, cache, own photos). |
 
-The trained models (about 2.1 GB) are **not** stored in git; they are attached to the
-[GitHub Release v1.0](https://github.com/Fuzail-Raza/DefectEye/releases/tag/v1.0).
+The trained models (about 2.1 GB) are **not** on this branch. They are stored on the separate branch
+[`models`](https://github.com/Fuzail-Raza/DefectEye/tree/models), split into parts under 100 MB, and `get_models.py` downloads them automatically.
 
 ---
 
@@ -69,7 +69,7 @@ git clone https://github.com/Fuzail-Raza/DefectEye.git
 cd DefectEye
 ui\setup_demo.bat                         & rem creates ui\.venv_demo and installs ui\requirements_ui.txt
 ui\.venv_demo\Scripts\python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
-get_models.bat                            & rem downloads the models from the Release into ui\models and ui\data\type
+get_models.bat                            & rem downloads the models (branch models) into ui\models and ui\data\type
 ui\run_demo.bat                           & rem starts the app, keep the black window open
 ```
 
@@ -85,9 +85,8 @@ python get_models.py
 python -m ui.app
 ```
 
-**If the model download fails** (slow network, firewall): open the [Release page](https://github.com/Fuzail-Raza/DefectEye/releases/tag/v1.0),
-download the three zip files by hand, unzip all three into a folder `submission_demo_models` inside this repository, then run
-`ui\fetch_models.bat`.
+**If the model download stops** (slow network): just run `get_models.bat` again; finished parts are not downloaded twice.
+Alternative with git: `git fetch origin models` and `git checkout origin/models -- .` in a separate folder gives you the parts.
 
 ### What to try in the app
 

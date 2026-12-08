@@ -1,5 +1,5 @@
 @echo off
-rem Downloads the trained models (about 2.1 GB) from the GitHub Release and copies them into ui\. Run once.
+rem Downloads the trained models (about 2.1 GB) from GitHub (branch models) and copies them into ui\. Run once.
 setlocal
 cd /d "%~dp0"
 set "PY="
