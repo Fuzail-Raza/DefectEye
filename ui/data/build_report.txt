@@ -1,0 +1,8 @@
+type: ResNet18 weights for carpet, grid, leather, tile, wood
+meta: 5 categories, 3 operating points, lighting for 5
+dashboard: 27 tables, curves for 3 operating points, confusion matrices for 5 categories
+samples: 35 bundled images (512 px copies; scores can differ slightly from the full-size originals)
+failures: 40 closest calls (Accurate; stored scores and maps of the notebook)
+howto: example carpet__hole__000.png, score 2.511 vs threshold 1.700 -> DEFECT
+static: diagrams and figures copied
+oof: stored out-of-fold type probabilities for 382 defective test images; mean accuracy Accurate 0.9183 (results_v3: 0.9183), Fast 0.9197

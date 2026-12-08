@@ -1,0 +1,64 @@
+DefectEye demo back-end test (PyTorch import BLOCKED), CUDA_VISIBLE_DEVICES=-1, 2026-11-17 17:18
+startup: 1.1 s until the server answers; memory after start 66 MB
+type classifier: type classifier needs PyTorch, not installed | dataset found: True | bundled samples: 35
+
+Endpoints
+  [ok] GET /: 200, 2,620 bytes
+  [ok] GET /static/app.css: 200, 16,517 bytes
+  [ok] GET /static/js/core.js: 200, 11,307 bytes
+  [ok] GET /static/vendor/echarts.min.js: 200, 1,030,855 bytes
+  [ok] GET /static/vendor/fonts/inter-latin-wght-normal.woff2: 200, 48,444 bytes
+  [ok] GET /api/meta: 200, 78,530 bytes
+  [ok] GET /api/dashboard: 200, 329,283 bytes
+  [ok] GET /api/failures: 200, 9,120 bytes
+  [ok] GET /api/howto: 200, 183 bytes
+  [ok] GET /api/demo_script: 200, 4,212 bytes
+  [ok] GET /api/health: 200, 73 bytes
+  [ok] GET /static/diagrams/level1_overview_v3.png: 200, 181,763 bytes
+  [ok] GET /data/howto/1_input.png: 200, 148,928 bytes
+  [ok] GET /api/samples?category=carpet: 200, 15,857 bytes
+  [ok] GET /api/samples?category=grid: 200, 10,340 bytes
+  [ok] GET /api/samples?category=leather: 200, 16,109 bytes
+  [ok] GET /api/samples?category=tile: 200, 15,206 bytes
+  [ok] GET /api/samples?category=wood: 200, 10,235 bytes
+  [ok] GET thumbnail
+  [ok] POST /api/infer (sample): DEFECT score 3.197
+  [ok] gallery defect: stored out-of-fold type (needs no PyTorch): out-of-fold prediction (stored by the notebook; that model did not train on this image) -> color
+  [ok] upload without PyTorch: type box shows its message: type classifier needs PyTorch, not installed
+  [ok] Balanced: type classifier message: type classifier not trained for this operating point
+  [ok] POST /api/compare: accurate 444 ms, balanced 191 ms, fast-256 108 ms
+  [ok] memory after Compare releases two models: 766 MB, loaded ['carpet/accurate']
+  [ok] POST /api/export: ui\exports\defecteye_20261117_171845_selftest.png
+
+Bad and odd input (the server must answer with a clear message and keep running)
+  [ok] text file sent as image: 400 This file could not be read as an image. Use PNG, JPEG, BMP or TIFF.
+  [ok] empty upload: 400 The upload is empty.
+  [ok] truncated PNG: 400 This file could not be read as an image. Use PNG, JPEG, BMP or TIFF.
+  [ok] tiny image 10x10: 400 The image is too small (shorter side under 32 pixels).
+  [ok] huge image 9000x9000 (81 megapixels): 400 The image is too large (more than 60 megapixels).
+  [ok] upload over the size limit: 400 The file is larger than 25 MB.
+  [ok] large photo 6000x4000 JPEG: 200 DEFECT
+  [ok] grayscale PNG: 200 GOOD
+  [ok] RGBA PNG: 200 GOOD
+  [ok] 16-bit TIFF: 200 DEFECT
+  [ok] non-square photo 800x300: 200 DEFECT
+  [ok] rotated JPEG with EXIF orientation is turned upright: score upright 0.1248, rotated+EXIF 0.1250
+  [ok] unknown category: Unknown material / category.
+  [ok] unknown operating point: Unknown operating point or threshold mode.
+  [ok] unknown mode: Unknown operating point or threshold mode.
+  [ok] path trick in the sample id: Unknown sample id.
+  [ok] no image at all: No image was sent.
+  [ok] own material that does not exist: Unknown material / category.
+  [ok] server still alive after bad input
+
+Latency through the API: 10 images per operating point (2 per category), after one warm-up call per model
+  operating point   inference ms   = FPS    5 FPS  server total ms  HTTP round trip ms  overhead ms | notebook ms    FPS
+  Accurate                   385    2.60  NOT MET              417                 430           45 |         369   2.72
+  Balanced                   165    6.06      MET              197                 207           42 |         149   6.71
+  Fast                       100    9.98      MET              133                 143           43 |          96  10.43
+  inference = ONNX graph + upsampling + smoothing (what the notebook timed). Overhead = file decoding, PNG encoding of the two pictures, JSON and HTTP.
+  Sample images here are full-size dataset files (1024 px PNG), so decoding is the largest part of the overhead.
+
+memory at the end: 241 MB with ['wood/fast-256'] loaded
+
+RESULT: ALL CHECKS PASSED

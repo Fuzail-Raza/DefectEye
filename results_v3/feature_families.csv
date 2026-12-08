@@ -1,0 +1,10 @@
+family,old handcrafted,hand-v2
+colour,48,96
+edge,0,2
+gabor,0,24
+glcm,16,32
+hog,576,144
+intensity,2,7
+lbp,28,54
+shape (crops only),5,5
+TOTAL per image,670,359

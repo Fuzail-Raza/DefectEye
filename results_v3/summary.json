@@ -1,0 +1,100 @@
+{
+ "run": "v3",
+ "quick_run": false,
+ "categories": [
+  "carpet",
+  "grid",
+  "leather",
+  "tile",
+  "wood"
+ ],
+ "created": "2026-11-16 16:28",
+ "modes": {
+  "Strict": "max",
+  "Sensitive": "p99"
+ },
+ "fast_config": "fast-256",
+ "best_type_model": "ResNet18 fine-tuned",
+ "best_ml_type_model": "LR (cnn)",
+ "best_ml_by_feature_set": {
+  "old handcrafted": "RF (hand)",
+  "hand-v2": "RF (hand-v2)",
+  "CNN features": "LR (cnn)"
+ },
+ "backbone_params_m": 24.862528,
+ "autoencoder_params_m": 3.775363,
+ "config": {
+  "IMG_SIZE": 256,
+  "AUGMENT": false,
+  "EMBED_DIM": 1536,
+  "CORESET_RATIO": 0.1,
+  "PROJ_DIM": 128,
+  "K_NN": 1,
+  "SMOOTH_SIGMA": 4,
+  "N_CROSSFIT": 5,
+  "PIXEL_PERCENTILES": [
+   99.9,
+   99.99
+  ],
+  "HOLDOUT_FRAC": 0.15,
+  "N_FOLDS": 5,
+  "SEED": 0,
+  "EXP_SEEDS": [
+   0,
+   1,
+   2
+  ],
+  "N_BOOT": 2000,
+  "CPU_THREADS": 2,
+  "PC_CONFIGS": {
+   "accurate": {
+    "size": 256,
+    "coreset_ratio": 0.1,
+    "embed_dim": 1536,
+    "layers": [
+     2,
+     3
+    ]
+   },
+   "balanced": {
+    "size": 256,
+    "coreset_ratio": 0.1,
+    "embed_dim": 512,
+    "layers": [
+     2
+    ]
+   },
+   "fast-256": {
+    "size": 256,
+    "coreset_ratio": 0.01,
+    "embed_dim": 128,
+    "layers": [
+     2,
+     3
+    ]
+   },
+   "fast-192": {
+    "size": 192,
+    "coreset_ratio": 0.01,
+    "embed_dim": 128,
+    "layers": [
+     2,
+     3
+    ]
+   }
+  },
+  "TYPE_CNN_EPOCHS": 30,
+  "AE_MAX_EPOCHS": 200,
+  "AE_PATIENCE": 20,
+  "CROP_SIZE": 224
+ },
+ "environment": {
+  "python": "3.12.10",
+  "torch": "2.6.0+cu124",
+  "sklearn": "1.9.1",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "logical_cores": 16,
+  "os": "Windows 11"
+ },
+ "runtime_minutes_v3_new_compute": 34.895873876412715
+}

@@ -1,0 +1,14 @@
+# models are in the GitHub Release (get_models.py)
+*.onnx
+*.pt
+ui/models/
+submission_demo_models/
+# environments, caches, outputs
+.venv/
+ui/.venv_demo/
+__pycache__/
+*.pyc
+cache/
+ui/exports/
+ui/config.json
+.ipynb_checkpoints/

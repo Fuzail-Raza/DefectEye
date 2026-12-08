@@ -1,0 +1,9 @@
+target,achieved,status
+Image AUROC >= 0.95,0.992 (lowest: grid 0.984),MET
+Pixel AUROC >= 0.95,0.972,MET
+Defect-type accuracy >= 0.85,ResNet18 fine-tuned 0.918 on predicted crops,MET
+PatchCore ahead of supervised on unseen defect types,AUROC 0.993 vs 0.967 (RF supervised (cnn)); recall 0.910 vs 0.792,MET
+">= 5 FPS on CPU, Accurate",2.68 FPS (374 ms per image),NOT MET
+">= 5 FPS on CPU, Fast",10.17 FPS at image AUROC 0.993 (change vs Accurate +0.0004),MET
+Specificity >= 0.90 (no slide target; my own check),"0.954, lowest carpet 0.821",MET
+Recall >= 0.95 (no slide target; my own check),"0.910, lowest grid 0.825",NOT MET

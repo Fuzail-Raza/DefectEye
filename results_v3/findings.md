@@ -1,0 +1,23 @@
+**Findings**
+
+- Detection without defect images: PatchCore (Accurate) reaches a mean image AUROC of 0.992 and AP of 0.997; the autoencoder reaches 0.939. The best classical one-class detector reaches 0.720 on the old handcrafted features, 0.756 on hand-v2 and 0.891 on CNN features.
+- Two threshold modes (rules fixed in v2; the two-mode presentation was added after seeing v2 test results, not pre-registered). Strict (max) gives specificity 0.954 and recall 0.910: 6 false alarms of 133 good images, 31 missed defects of 382. Sensitive (p99) gives specificity 0.842 and recall 0.972: 21 false alarms, 9 missed defects. Going from Strict to Sensitive raises recall (+0.0618) and lowers specificity (-0.1122). Neither mode is better in general: it depends on what an error costs.
+- Fragility of the Strict rule (train/good only): leaving out the single highest-scoring good training image would change the threshold by carpet -3.1%, grid -7.6%, leather -2.5%, tile -13.4%, wood -3.4%. By my rule (more than 5 % lower) the threshold depends on one image in: grid, tile. The Sensitive threshold moves by at most 2.8%. No image was removed from any model.
+- Balanced (layer 2 only; added after seeing the v1/v2 ablation, not pre-registered) compared with Accurate: it lowers image AUROC (-0.0016), raises pixel AUROC (+0.0080), raises AU-PRO (+0.0337) and raises IoU (+0.0629). In Strict mode it raises specificity (+0.0214) and lowers recall (-0.0140); in Sensitive mode it lowers specificity (-0.0808) and raises recall (+0.0021). It runs at 2.47x the CPU speed with a 59 MB file instead of 224 MB. Over 3 seeds its image AUROC is 0.9910 +/- 0.0005.
+- Speed against the 5 FPS target (ONNX Runtime, 2 CPU threads, all timed in one session): Accurate 2.72 FPS (NOT MET); Balanced 6.71 FPS (MET); Fast 10.43 FPS (MET).
+- Fast compared with Accurate: it barely changes image AUROC (+0.0004) and lowers pixel AUROC (-0.0037); in Strict mode it lowers recall (-0.0390) and raises specificity (+0.0391).
+- Classical type classification (hand-v2 was added after seeing v2 results, not pre-registered; the best model is picked on the evaluation folds, so it is optimistic): the best classical model reaches 0.663 on the old handcrafted features, 0.778 on hand-v2 (RF (hand-v2)) and 0.876 on CNN features; the fine-tuned ResNet18 reaches 0.918. hand-v2 raises the best handcrafted accuracy (+0.1149); the difference CNN features minus hand-v2 is +0.099.
+- Per classical model, hand-v2 against the old handcrafted set: kNN raises accuracy (+0.1453); SVM raises accuracy (+0.0415); RF raises accuracy (+0.1149); GB raises accuracy (+0.1053); LR raises accuracy (+0.0785).
+- In the Random Forest on hand-v2 the most important feature families are colour (0.46), hog (0.16) and lbp (0.14) of the total importance.
+- One-class detection with hand-v2 raises the best classical image AUROC (+0.0364) against the old handcrafted set ; the difference to PatchCore is -0.236: one vector per image hides small defects, whatever the descriptor.
+- New defect types: PatchCore keeps AUROC 0.993 and recall 0.910 (Strict) on types it never saw (false-alarm rate 0.046); the best supervised model (RF supervised (cnn)) gets 0.967, recall 0.792 (false-alarm rate 0.212).
+
+**Still weak, and what was reused**
+
+- No single threshold gives both: Strict recall is 0.910 (lowest grid), Sensitive specificity is 0.842 (lowest carpet).
+- Outlines stay coarse: IoU 0.263 (Accurate) and 0.326 (Balanced); even the optimistic oracle threshold on the test masks reaches only 0.350. One heat-map cell covers 8 x 8 pixels and the map is smoothed with sigma 4.
+- The test sets are small (19 to 33 good images per category), so one image changes specificity by 0.030 to 0.053.
+- Adding rotation/flip augmentation to Accurate raises image AUROC (+0.0018) at 0.57x the CPU speed; I keep it off.
+- Three choices were made after seeing earlier test results and are labelled so (not pre-registered): the two-mode presentation, the Balanced operating point and the hand-v2 features.
+- Reused without recomputing: Accurate and Fast models with their ONNX files (v2), the autoencoder (v1, trained with rotation/flip augmentation), crops, folds and the ResNet18 (v2), kNN/SVM/RF on old handcrafted and CNN features (v2), Experiment 5 (v1; all rows except Accurate were measured with augmentation on).
+- Type classifiers exist only for Accurate and Fast crops; Balanced has no type accuracy. Own photos have not been taken yet.

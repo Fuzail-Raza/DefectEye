@@ -1,0 +1,19 @@
+metric,v2,v3
+"image AUROC, Accurate",0.992072947093645,0.992072947093645
+"image AUROC, Balanced (new)",,0.9904484056583407
+"image AUROC, Fast",0.9925039019066222,0.9925039019066222
+"pixel AUROC, Accurate",0.9723778259701685,0.9723778259701685
+"pixel AUROC, Balanced (new)",,0.9803971627977738
+"specificity, Accurate, Strict (max)",0.9537593984962406,0.9537593984962406
+"recall, Accurate, Strict (max)",0.9104178986792825,0.9104178986792825
+"specificity, Accurate, Sensitive (p99)",0.8415271132376395,0.8415271132376395
+"recall, Accurate, Sensitive (p99)",0.9722474726141197,0.9722474726141197
+"IoU, Accurate",0.26265916091307984,0.26265916091307984
+"IoU, Balanced (new)",,0.3255988250732941
+"CPU FPS, Accurate (v3: timed again)",2.680073085928867,2.7198050945540824
+"CPU FPS, Balanced (new)",,6.714821987160614
+"CPU FPS, Fast (v3: timed again)",10.167441854788986,10.430122566309246
+"type accuracy, ResNet18",0.9183096603257044,0.9183096603257044
+"type accuracy, best classical on old handcrafted (v2: of 3 models, v3: of 5)",0.6626556621157191,0.6626556621157191
+"type accuracy, best classical on hand-v2 (new)",,0.7775077042875875
+"type accuracy, best classical on CNN features (v2: of 3 models, v3: of 5)",0.8523992443247836,0.8760722886845839

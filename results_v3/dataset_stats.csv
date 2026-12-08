@@ -1,0 +1,6 @@
+category,train_good,fit,held_out,test_good,test_defective,defect_types,types
+carpet,280,238,42,28,89,5,"color 19, cut 17, hole 17, metal_contamination 17, thread 19"
+grid,264,224,40,21,57,5,"bent 12, broken 12, glue 11, metal_contamination 11, thread 11"
+leather,245,208,37,32,92,5,"color 19, cut 19, fold 17, glue 19, poke 18"
+tile,230,196,34,33,84,5,"crack 17, glue_strip 18, gray_stroke 16, oil 18, rough 15"
+wood,247,210,37,19,60,5,"color 8, combined 11, hole 10, liquid 10, scratch 21"

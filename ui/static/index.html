@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DefectEye live demo</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="5.2" fill="var(--out)"/><path d="M3 16h5M24 16h5M16 3v5M16 24v5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <div><div class="brand-name">DefectEye</div><div class="brand-sub">surface-defect inspection</div></div>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+  <div class="top-controls">
+    <label class="ctl"><span>Operating point</span>
+      <select id="op-select" aria-label="Operating point"></select></label>
+    <div class="ctl"><span>Threshold mode</span>
+      <div class="seg" id="mode-seg" role="group" aria-label="Threshold mode"></div></div>
+    <div class="pill" id="status-pill" title="Measured on the last inference request"><span class="dot"></span><span id="status-text">ONNX CPU</span></div>
+    <button class="icon-btn" id="btn-presenter" title="Presenter mode (P)" aria-label="Presenter mode">
+      <svg viewBox="0 0 24 24"><path d="M3 5h18v11H3zM8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="icon-btn" id="btn-theme" title="Light / dark theme (T)" aria-label="Switch theme">
+      <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="tab" id="tab-inspect"></section>
+  <section class="tab" id="tab-compare" hidden></section>
+  <section class="tab" id="tab-dashboard" hidden></section>
+  <section class="tab" id="tab-how" hidden></section>
+  <section class="tab" id="tab-mlvsdl" hidden></section>
+  <section class="tab" id="tab-about" hidden></section>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<div id="lightbox" class="lightbox" hidden></div>
+
+<script src="/static/vendor/echarts.min.js"></script>
+<script src="/static/js/core.js"></script>
+<script src="/static/js/inspect.js"></script>
+<script src="/static/js/compare.js"></script>
+<script src="/static/js/dashboard.js"></script>
+<script src="/static/js/pages.js"></script>
+<script>DE.start();</script>
+</body>
+</html>

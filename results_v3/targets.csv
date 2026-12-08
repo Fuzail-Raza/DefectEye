@@ -1,0 +1,12 @@
+target,achieved,status
+Image AUROC >= 0.95,"Accurate 0.992 (lowest: grid 0.984), Balanced 0.990, Fast 0.993",MET
+Pixel AUROC >= 0.95,"Accurate 0.972, Balanced 0.980, Fast 0.969",MET
+Defect-type accuracy >= 0.85,ResNet18 fine-tuned 0.918 on predicted crops; best classical on hand-v2: RF (hand-v2) 0.778,MET
+PatchCore ahead of supervised on unseen defect types,AUROC 0.993 vs 0.967 (RF supervised (cnn)); recall 0.910 vs 0.792,MET
+">= 5 FPS on CPU, Accurate","2.72 FPS (369 ms per image), image AUROC 0.992",NOT MET
+">= 5 FPS on CPU, Balanced","6.71 FPS (149 ms per image), image AUROC 0.990",MET
+">= 5 FPS on CPU, Fast","10.43 FPS (96 ms per image), image AUROC 0.993",MET
+"Specificity >= 0.90, Accurate, Strict mode (my own check, no slide target)",0.954,MET
+"Recall >= 0.95, Accurate, Strict mode (my own check, no slide target)",0.910,NOT MET
+"Specificity >= 0.90, Accurate, Sensitive mode (my own check, no slide target)",0.842,NOT MET
+"Recall >= 0.95, Accurate, Sensitive mode (my own check, no slide target)",0.972,MET

@@ -1,0 +1,28 @@
+# DefectEye: versions actually installed in .venv (Python 3.12, Windows 11).
+# PyTorch with CUDA 12.4 comes from the PyTorch index, install it first:
+#   pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124
+# then: pip install -r requirements.txt
+--extra-index-url https://download.pytorch.org/whl/cu124
+ipykernel==7.4.0
+Jinja2==3.1.6
+joblib==1.6.0
+jupyter==1.1.1
+matplotlib==3.11.2
+nbconvert==7.17.2
+nbformat==5.11.1
+notebook==7.6.5
+numpy==2.5.4
+onnx==1.23.2
+onnxruntime==1.32.0
+onnxscript==0.7.2
+opencv-python-headless==5.0.0.93
+pandas==3.1.1
+pillow==13.0.0
+pymupdf==2.1
+reportlab==5.1.0
+scikit-image==0.26.0
+scikit-learn==1.9.1
+scipy==1.18.1
+threadpoolctl==3.8.0
+torch==2.6.0+cu124
+torchvision==0.21.0+cu124

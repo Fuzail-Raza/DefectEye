@@ -1,0 +1,301 @@
+category,held_out_type,method,supervised,auroc,recall_new_type,fpr_good
+carpet,color,PatchCore,False,1.0,1.0,0.17857142857142858
+carpet,color,Autoencoder,False,0.9304511278195489,0.8421052631578947,0.14285714285714285
+carpet,color,OC-SVM (hand),False,0.400375939849624,0.0,0.03571428571428571
+carpet,color,IsolationForest (hand),False,0.5093984962406015,0.0,0.0
+carpet,color,kNN-dist (hand),False,0.424812030075188,0.0,0.0
+carpet,color,OC-SVM (cnn),False,0.6560150375939849,1.0,0.5
+carpet,color,IsolationForest (cnn),False,0.6597744360902256,1.0,0.5714285714285714
+carpet,color,kNN-dist (cnn),False,0.6522556390977443,1.0,0.42857142857142855
+carpet,color,SVM supervised (hand),True,0.44172932330827064,0.7894736842105263,0.7142857142857143
+carpet,color,RF supervised (hand),True,0.506578947368421,0.5263157894736842,0.42857142857142855
+carpet,color,SVM supervised (cnn),True,0.8251879699248119,1.0,0.8214285714285714
+carpet,color,RF supervised (cnn),True,0.9999999999999999,1.0,0.9285714285714286
+carpet,cut,PatchCore,False,1.0,1.0,0.17857142857142858
+carpet,cut,Autoencoder,False,1.0,1.0,0.14285714285714285
+carpet,cut,OC-SVM (hand),False,0.3739495798319328,0.0,0.03571428571428571
+carpet,cut,IsolationForest (hand),False,0.36764705882352944,0.0,0.0
+carpet,cut,kNN-dist (hand),False,0.3004201680672269,0.0,0.0
+carpet,cut,OC-SVM (cnn),False,0.8004201680672269,0.9411764705882353,0.5
+carpet,cut,IsolationForest (cnn),False,0.8067226890756303,1.0,0.5714285714285714
+carpet,cut,kNN-dist (cnn),False,0.7941176470588236,0.9411764705882353,0.42857142857142855
+carpet,cut,SVM supervised (hand),True,0.40336134453781514,0.7058823529411765,0.7857142857142857
+carpet,cut,RF supervised (hand),True,0.5504201680672269,0.9411764705882353,0.6071428571428571
+carpet,cut,SVM supervised (cnn),True,0.8886554621848739,1.0,0.8928571428571429
+carpet,cut,RF supervised (cnn),True,0.9978991596638656,1.0,0.9285714285714286
+carpet,hole,PatchCore,False,0.9936974789915967,1.0,0.17857142857142858
+carpet,hole,Autoencoder,False,1.0,1.0,0.14285714285714285
+carpet,hole,OC-SVM (hand),False,0.40336134453781514,0.0,0.03571428571428571
+carpet,hole,IsolationForest (hand),False,0.4915966386554622,0.0,0.0
+carpet,hole,kNN-dist (hand),False,0.4117647058823529,0.0,0.0
+carpet,hole,OC-SVM (cnn),False,0.7563025210084033,1.0,0.5
+carpet,hole,IsolationForest (cnn),False,0.7394957983193277,1.0,0.5714285714285714
+carpet,hole,kNN-dist (cnn),False,0.7436974789915967,1.0,0.42857142857142855
+carpet,hole,SVM supervised (hand),True,0.42857142857142855,0.5882352941176471,0.7857142857142857
+carpet,hole,RF supervised (hand),True,0.45378151260504207,0.5882352941176471,0.5
+carpet,hole,SVM supervised (cnn),True,0.9138655462184874,1.0,0.8571428571428571
+carpet,hole,RF supervised (cnn),True,0.9936974789915967,1.0,0.9642857142857143
+carpet,metal_contamination,PatchCore,False,0.9789915966386555,0.9411764705882353,0.17857142857142858
+carpet,metal_contamination,Autoencoder,False,1.0,1.0,0.14285714285714285
+carpet,metal_contamination,OC-SVM (hand),False,0.4327731092436975,0.058823529411764705,0.03571428571428571
+carpet,metal_contamination,IsolationForest (hand),False,0.5147058823529411,0.058823529411764705,0.0
+carpet,metal_contamination,kNN-dist (hand),False,0.5084033613445378,0.058823529411764705,0.0
+carpet,metal_contamination,OC-SVM (cnn),False,0.4474789915966386,0.5882352941176471,0.5
+carpet,metal_contamination,IsolationForest (cnn),False,0.5525210084033614,0.8823529411764706,0.5714285714285714
+carpet,metal_contamination,kNN-dist (cnn),False,0.47689075630252103,0.5882352941176471,0.42857142857142855
+carpet,metal_contamination,SVM supervised (hand),True,0.044117647058823525,0.058823529411764705,0.75
+carpet,metal_contamination,RF supervised (hand),True,0.058823529411764705,0.0,0.5357142857142857
+carpet,metal_contamination,SVM supervised (cnn),True,0.6659663865546219,0.9411764705882353,0.6071428571428571
+carpet,metal_contamination,RF supervised (cnn),True,0.9275210084033613,1.0,0.9285714285714286
+carpet,thread,PatchCore,False,0.9699248120300752,0.9473684210526315,0.17857142857142858
+carpet,thread,Autoencoder,False,0.9360902255639098,0.8421052631578947,0.14285714285714285
+carpet,thread,OC-SVM (hand),False,0.5413533834586466,0.21052631578947367,0.03571428571428571
+carpet,thread,IsolationForest (hand),False,0.5169172932330827,0.21052631578947367,0.0
+carpet,thread,kNN-dist (hand),False,0.45112781954887216,0.10526315789473684,0.0
+carpet,thread,OC-SVM (cnn),False,0.7387218045112782,0.8421052631578947,0.5
+carpet,thread,IsolationForest (cnn),False,0.7575187969924813,0.8947368421052632,0.5714285714285714
+carpet,thread,kNN-dist (cnn),False,0.7518796992481204,0.8421052631578947,0.42857142857142855
+carpet,thread,SVM supervised (hand),True,0.3571428571428571,0.6842105263157895,0.8214285714285714
+carpet,thread,RF supervised (hand),True,0.3843984962406015,0.631578947368421,0.5714285714285714
+carpet,thread,SVM supervised (cnn),True,0.46616541353383456,0.8947368421052632,0.8928571428571429
+carpet,thread,RF supervised (cnn),True,0.5864661654135338,0.7894736842105263,0.9642857142857143
+grid,bent,PatchCore,False,0.9920634920634921,0.9166666666666666,0.0
+grid,bent,Autoencoder,False,1.0,0.9166666666666666,0.0
+grid,bent,OC-SVM (hand),False,0.3134920634920635,0.0,0.047619047619047616
+grid,bent,IsolationForest (hand),False,0.2857142857142857,0.0,0.09523809523809523
+grid,bent,kNN-dist (hand),False,0.30952380952380953,0.0,0.09523809523809523
+grid,bent,OC-SVM (cnn),False,0.7222222222222223,0.5833333333333334,0.19047619047619047
+grid,bent,IsolationForest (cnn),False,0.8333333333333334,0.6666666666666666,0.14285714285714285
+grid,bent,kNN-dist (cnn),False,0.753968253968254,0.5833333333333334,0.047619047619047616
+grid,bent,SVM supervised (hand),True,0.6944444444444444,0.08333333333333333,0.0
+grid,bent,RF supervised (hand),True,0.7162698412698413,0.08333333333333333,0.0
+grid,bent,SVM supervised (cnn),True,0.9047619047619048,0.75,0.047619047619047616
+grid,bent,RF supervised (cnn),True,0.9484126984126984,0.25,0.0
+grid,broken,PatchCore,False,1.0,1.0,0.0
+grid,broken,Autoencoder,False,1.0,0.8333333333333334,0.0
+grid,broken,OC-SVM (hand),False,0.20634920634920634,0.0,0.047619047619047616
+grid,broken,IsolationForest (hand),False,0.38888888888888884,0.0,0.09523809523809523
+grid,broken,kNN-dist (hand),False,0.32936507936507936,0.0,0.09523809523809523
+grid,broken,OC-SVM (cnn),False,0.8333333333333334,0.75,0.19047619047619047
+grid,broken,IsolationForest (cnn),False,0.9166666666666667,0.75,0.14285714285714285
+grid,broken,kNN-dist (cnn),False,0.8650793650793651,0.75,0.047619047619047616
+grid,broken,SVM supervised (hand),True,0.8055555555555556,0.08333333333333333,0.0
+grid,broken,RF supervised (hand),True,0.9007936507936507,0.08333333333333333,0.0
+grid,broken,SVM supervised (cnn),True,0.9841269841269842,0.8333333333333334,0.047619047619047616
+grid,broken,RF supervised (cnn),True,1.0,0.6666666666666666,0.0
+grid,glue,PatchCore,False,0.9523809523809523,0.5454545454545454,0.0
+grid,glue,Autoencoder,False,0.948051948051948,0.2727272727272727,0.0
+grid,glue,OC-SVM (hand),False,0.4415584415584416,0.09090909090909091,0.047619047619047616
+grid,glue,IsolationForest (hand),False,0.6060606060606061,0.18181818181818182,0.09523809523809523
+grid,glue,kNN-dist (hand),False,0.5367965367965368,0.09090909090909091,0.09523809523809523
+grid,glue,OC-SVM (cnn),False,0.3290043290043291,0.18181818181818182,0.19047619047619047
+grid,glue,IsolationForest (cnn),False,0.4718614718614718,0.18181818181818182,0.14285714285714285
+grid,glue,kNN-dist (cnn),False,0.4978354978354979,0.18181818181818182,0.047619047619047616
+grid,glue,SVM supervised (hand),True,0.8614718614718615,0.18181818181818182,0.0
+grid,glue,RF supervised (hand),True,0.8874458874458874,0.0,0.0
+grid,glue,SVM supervised (cnn),True,0.9134199134199134,0.2727272727272727,0.0
+grid,glue,RF supervised (cnn),True,0.8766233766233766,0.0,0.0
+grid,metal_contamination,PatchCore,False,0.9913419913419913,0.8181818181818182,0.0
+grid,metal_contamination,Autoencoder,False,1.0,1.0,0.0
+grid,metal_contamination,OC-SVM (hand),False,0.4588744588744589,0.0,0.047619047619047616
+grid,metal_contamination,IsolationForest (hand),False,0.4415584415584416,0.0,0.09523809523809523
+grid,metal_contamination,kNN-dist (hand),False,0.5281385281385281,0.0,0.09523809523809523
+grid,metal_contamination,OC-SVM (cnn),False,0.6017316017316017,0.5454545454545454,0.19047619047619047
+grid,metal_contamination,IsolationForest (cnn),False,0.7792207792207791,0.5454545454545454,0.14285714285714285
+grid,metal_contamination,kNN-dist (cnn),False,0.6969696969696969,0.45454545454545453,0.047619047619047616
+grid,metal_contamination,SVM supervised (hand),True,0.7316017316017316,0.09090909090909091,0.0
+grid,metal_contamination,RF supervised (hand),True,0.8896103896103896,0.0,0.0
+grid,metal_contamination,SVM supervised (cnn),True,0.8658008658008659,0.36363636363636365,0.047619047619047616
+grid,metal_contamination,RF supervised (cnn),True,0.974025974025974,0.18181818181818182,0.0
+grid,thread,PatchCore,False,0.9826839826839827,0.8181818181818182,0.0
+grid,thread,Autoencoder,False,1.0,0.8181818181818182,0.0
+grid,thread,OC-SVM (hand),False,0.748917748917749,0.6363636363636364,0.047619047619047616
+grid,thread,IsolationForest (hand),False,0.761904761904762,0.6363636363636364,0.09523809523809523
+grid,thread,kNN-dist (hand),False,0.7705627705627706,0.6363636363636364,0.09523809523809523
+grid,thread,OC-SVM (cnn),False,0.5887445887445887,0.45454545454545453,0.19047619047619047
+grid,thread,IsolationForest (cnn),False,0.7575757575757576,0.5454545454545454,0.14285714285714285
+grid,thread,kNN-dist (cnn),False,0.748917748917749,0.45454545454545453,0.047619047619047616
+grid,thread,SVM supervised (hand),True,0.7445887445887446,0.09090909090909091,0.0
+grid,thread,RF supervised (hand),True,0.8896103896103896,0.0,0.0
+grid,thread,SVM supervised (cnn),True,0.8831168831168832,0.36363636363636365,0.047619047619047616
+grid,thread,RF supervised (cnn),True,0.9199134199134199,0.45454545454545453,0.0
+leather,color,PatchCore,False,1.0,1.0,0.0
+leather,color,Autoencoder,False,0.917763157894737,1.0,0.65625
+leather,color,OC-SVM (hand),False,0.5345394736842105,0.5263157894736842,0.4375
+leather,color,IsolationForest (hand),False,0.5394736842105263,0.10526315789473684,0.03125
+leather,color,kNN-dist (hand),False,0.5230263157894737,0.10526315789473684,0.0625
+leather,color,OC-SVM (cnn),False,1.0,1.0,0.96875
+leather,color,IsolationForest (cnn),False,1.0,1.0,0.9375
+leather,color,kNN-dist (cnn),False,1.0,1.0,1.0
+leather,color,SVM supervised (hand),True,0.3996710526315789,0.631578947368421,0.65625
+leather,color,RF supervised (hand),True,0.716282894736842,0.8947368421052632,0.6875
+leather,color,SVM supervised (cnn),True,0.9950657894736842,1.0,0.375
+leather,color,RF supervised (cnn),True,1.0,0.8947368421052632,0.0
+leather,cut,PatchCore,False,1.0,1.0,0.0
+leather,cut,Autoencoder,False,0.9917763157894737,1.0,0.65625
+leather,cut,OC-SVM (hand),False,0.6578947368421053,0.5789473684210527,0.4375
+leather,cut,IsolationForest (hand),False,0.7072368421052632,0.5789473684210527,0.03125
+leather,cut,kNN-dist (hand),False,0.6365131578947368,0.5789473684210527,0.0625
+leather,cut,OC-SVM (cnn),False,0.9983552631578947,1.0,0.96875
+leather,cut,IsolationForest (cnn),False,1.0,1.0,0.9375
+leather,cut,kNN-dist (cnn),False,1.0,1.0,1.0
+leather,cut,SVM supervised (hand),True,0.2664473684210526,0.47368421052631576,0.875
+leather,cut,RF supervised (hand),True,0.21217105263157893,0.5263157894736842,0.96875
+leather,cut,SVM supervised (cnn),True,0.9835526315789473,1.0,0.65625
+leather,cut,RF supervised (cnn),True,1.0,1.0,0.21875
+leather,fold,PatchCore,False,1.0,1.0,0.0
+leather,fold,Autoencoder,False,0.9981617647058824,1.0,0.65625
+leather,fold,OC-SVM (hand),False,0.8841911764705883,0.8823529411764706,0.4375
+leather,fold,IsolationForest (hand),False,0.8694852941176471,0.8235294117647058,0.03125
+leather,fold,kNN-dist (hand),False,0.8805147058823528,0.8235294117647058,0.0625
+leather,fold,OC-SVM (cnn),False,1.0,1.0,0.96875
+leather,fold,IsolationForest (cnn),False,1.0,1.0,0.9375
+leather,fold,kNN-dist (cnn),False,1.0,1.0,1.0
+leather,fold,SVM supervised (hand),True,0.4209558823529412,0.8235294117647058,0.90625
+leather,fold,RF supervised (hand),True,0.7334558823529411,1.0,1.0
+leather,fold,SVM supervised (cnn),True,1.0,1.0,0.65625
+leather,fold,RF supervised (cnn),True,1.0,1.0,0.0
+leather,glue,PatchCore,False,1.0,1.0,0.0
+leather,glue,Autoencoder,False,0.837171052631579,0.8947368421052632,0.65625
+leather,glue,OC-SVM (hand),False,0.7138157894736842,0.6842105263157895,0.4375
+leather,glue,IsolationForest (hand),False,0.705592105263158,0.631578947368421,0.03125
+leather,glue,kNN-dist (hand),False,0.6578947368421052,0.5789473684210527,0.0625
+leather,glue,OC-SVM (cnn),False,0.9851973684210527,1.0,0.96875
+leather,glue,IsolationForest (cnn),False,1.0,1.0,0.9375
+leather,glue,kNN-dist (cnn),False,0.9868421052631579,1.0,1.0
+leather,glue,SVM supervised (hand),True,0.45559210526315785,0.7368421052631579,0.84375
+leather,glue,RF supervised (hand),True,0.4654605263157895,0.7368421052631579,0.9375
+leather,glue,SVM supervised (cnn),True,0.9901315789473684,1.0,0.59375
+leather,glue,RF supervised (cnn),True,1.0,1.0,0.09375
+leather,poke,PatchCore,False,1.0,1.0,0.0
+leather,poke,Autoencoder,False,0.9982638888888888,1.0,0.65625
+leather,poke,OC-SVM (hand),False,0.9722222222222222,1.0,0.4375
+leather,poke,IsolationForest (hand),False,0.9513888888888888,0.8888888888888888,0.03125
+leather,poke,kNN-dist (hand),False,0.953125,0.8888888888888888,0.0625
+leather,poke,OC-SVM (cnn),False,1.0,1.0,0.96875
+leather,poke,IsolationForest (cnn),False,1.0,1.0,0.9375
+leather,poke,kNN-dist (cnn),False,1.0,1.0,1.0
+leather,poke,SVM supervised (hand),True,0.671875,1.0,0.875
+leather,poke,RF supervised (hand),True,0.9262152777777778,1.0,0.96875
+leather,poke,SVM supervised (cnn),True,1.0,1.0,0.71875
+leather,poke,RF supervised (cnn),True,1.0,1.0,0.125
+tile,crack,PatchCore,False,1.0,1.0,0.0
+tile,crack,Autoencoder,False,0.9964349376114082,0.8823529411764706,0.0
+tile,crack,OC-SVM (hand),False,0.9839572192513368,0.8235294117647058,0.0
+tile,crack,IsolationForest (hand),False,0.9946524064171123,0.8235294117647058,0.0
+tile,crack,kNN-dist (hand),False,0.9910873440285205,0.8235294117647058,0.0
+tile,crack,OC-SVM (cnn),False,1.0,1.0,0.0
+tile,crack,IsolationForest (cnn),False,1.0,1.0,0.0
+tile,crack,kNN-dist (cnn),False,1.0,1.0,0.0
+tile,crack,SVM supervised (hand),True,0.8894830659536542,0.23529411764705882,0.06060606060606061
+tile,crack,RF supervised (hand),True,0.892156862745098,0.29411764705882354,0.06060606060606061
+tile,crack,SVM supervised (cnn),True,1.0,1.0,0.0
+tile,crack,RF supervised (cnn),True,0.9999999999999999,1.0,0.0
+tile,glue_strip,PatchCore,False,1.0,1.0,0.0
+tile,glue_strip,Autoencoder,False,0.6784511784511784,0.2222222222222222,0.0
+tile,glue_strip,OC-SVM (hand),False,0.8468013468013469,0.2222222222222222,0.0
+tile,glue_strip,IsolationForest (hand),False,0.8686868686868687,0.2777777777777778,0.0
+tile,glue_strip,kNN-dist (hand),False,0.8501683501683502,0.2777777777777778,0.0
+tile,glue_strip,OC-SVM (cnn),False,1.0,1.0,0.0
+tile,glue_strip,IsolationForest (cnn),False,1.0,1.0,0.0
+tile,glue_strip,kNN-dist (cnn),False,1.0,1.0,0.0
+tile,glue_strip,SVM supervised (hand),True,0.8804713804713805,0.5,0.030303030303030304
+tile,glue_strip,RF supervised (hand),True,0.9015151515151515,0.4444444444444444,0.0
+tile,glue_strip,SVM supervised (cnn),True,1.0,1.0,0.0
+tile,glue_strip,RF supervised (cnn),True,1.0,1.0,0.0
+tile,gray_stroke,PatchCore,False,0.9962121212121213,0.5625,0.0
+tile,gray_stroke,Autoencoder,False,0.5549242424242424,0.0,0.0
+tile,gray_stroke,OC-SVM (hand),False,0.9772727272727273,0.875,0.0
+tile,gray_stroke,IsolationForest (hand),False,0.9696969696969697,0.875,0.0
+tile,gray_stroke,kNN-dist (hand),False,0.9848484848484849,0.875,0.0
+tile,gray_stroke,OC-SVM (cnn),False,0.928030303030303,0.3125,0.0
+tile,gray_stroke,IsolationForest (cnn),False,0.9886363636363636,0.8125,0.0
+tile,gray_stroke,kNN-dist (cnn),False,0.9829545454545454,0.5,0.0
+tile,gray_stroke,SVM supervised (hand),True,0.9886363636363635,0.875,0.0
+tile,gray_stroke,RF supervised (hand),True,0.9924242424242424,0.75,0.0
+tile,gray_stroke,SVM supervised (cnn),True,0.9734848484848484,0.3125,0.0
+tile,gray_stroke,RF supervised (cnn),True,1.0,0.3125,0.0
+tile,oil,PatchCore,False,1.0,1.0,0.0
+tile,oil,Autoencoder,False,0.8922558922558922,0.1111111111111111,0.0
+tile,oil,OC-SVM (hand),False,0.9663299663299663,0.5,0.0
+tile,oil,IsolationForest (hand),False,0.9696969696969696,0.6666666666666666,0.0
+tile,oil,kNN-dist (hand),False,0.968013468013468,0.5555555555555556,0.0
+tile,oil,OC-SVM (cnn),False,1.0,1.0,0.0
+tile,oil,IsolationForest (cnn),False,1.0,1.0,0.0
+tile,oil,kNN-dist (cnn),False,1.0,1.0,0.0
+tile,oil,SVM supervised (hand),True,0.8602693602693602,0.16666666666666666,0.0
+tile,oil,RF supervised (hand),True,0.9966329966329966,0.8888888888888888,0.0
+tile,oil,SVM supervised (cnn),True,1.0,1.0,0.0
+tile,oil,RF supervised (cnn),True,1.0,1.0,0.0
+tile,rough,PatchCore,False,1.0,0.5333333333333333,0.0
+tile,rough,Autoencoder,False,0.9555555555555555,0.4666666666666667,0.0
+tile,rough,OC-SVM (hand),False,0.8767676767676768,0.4666666666666667,0.0
+tile,rough,IsolationForest (hand),False,0.8222222222222222,0.4666666666666667,0.0
+tile,rough,kNN-dist (hand),False,0.8606060606060606,0.4666666666666667,0.0
+tile,rough,OC-SVM (cnn),False,0.997979797979798,0.8666666666666667,0.0
+tile,rough,IsolationForest (cnn),False,1.0,1.0,0.0
+tile,rough,kNN-dist (cnn),False,1.0,0.8666666666666667,0.0
+tile,rough,SVM supervised (hand),True,0.8161616161616161,0.6,0.0
+tile,rough,RF supervised (hand),True,0.7414141414141414,0.3333333333333333,0.030303030303030304
+tile,rough,SVM supervised (cnn),True,0.997979797979798,0.8,0.0
+tile,rough,RF supervised (cnn),True,1.0,0.7333333333333333,0.0
+wood,color,PatchCore,False,1.0,1.0,0.05263157894736842
+wood,color,Autoencoder,False,0.9736842105263158,0.625,0.0
+wood,color,OC-SVM (hand),False,0.5328947368421053,0.25,0.0
+wood,color,IsolationForest (hand),False,0.743421052631579,0.375,0.0
+wood,color,kNN-dist (hand),False,0.618421052631579,0.375,0.0
+wood,color,OC-SVM (cnn),False,0.9736842105263158,0.875,0.15789473684210525
+wood,color,IsolationForest (cnn),False,0.993421052631579,1.0,0.05263157894736842
+wood,color,kNN-dist (cnn),False,0.9736842105263158,0.875,0.05263157894736842
+wood,color,SVM supervised (hand),True,0.5328947368421053,0.0,0.0
+wood,color,RF supervised (hand),True,0.7565789473684211,0.125,0.0
+wood,color,SVM supervised (cnn),True,1.0,0.875,0.0
+wood,color,RF supervised (cnn),True,1.0,1.0,0.05263157894736842
+wood,combined,PatchCore,False,1.0,1.0,0.05263157894736842
+wood,combined,Autoencoder,False,1.0,1.0,0.0
+wood,combined,OC-SVM (hand),False,0.923444976076555,0.8181818181818182,0.0
+wood,combined,IsolationForest (hand),False,0.9808612440191388,0.8181818181818182,0.0
+wood,combined,kNN-dist (hand),False,0.9186602870813397,0.8181818181818182,0.0
+wood,combined,OC-SVM (cnn),False,1.0,1.0,0.15789473684210525
+wood,combined,IsolationForest (cnn),False,1.0,1.0,0.05263157894736842
+wood,combined,kNN-dist (cnn),False,1.0,1.0,0.05263157894736842
+wood,combined,SVM supervised (hand),True,0.8660287081339714,0.36363636363636365,0.0
+wood,combined,RF supervised (hand),True,0.9593301435406698,0.45454545454545453,0.0
+wood,combined,SVM supervised (cnn),True,1.0,1.0,0.0
+wood,combined,RF supervised (cnn),True,1.0,1.0,0.05263157894736842
+wood,hole,PatchCore,False,0.9789473684210526,0.8,0.05263157894736842
+wood,hole,Autoencoder,False,1.0,0.9,0.0
+wood,hole,OC-SVM (hand),False,1.0,1.0,0.0
+wood,hole,IsolationForest (hand),False,1.0,1.0,0.0
+wood,hole,kNN-dist (hand),False,1.0,1.0,0.0
+wood,hole,OC-SVM (cnn),False,0.9947368421052633,1.0,0.15789473684210525
+wood,hole,IsolationForest (cnn),False,1.0,1.0,0.05263157894736842
+wood,hole,kNN-dist (cnn),False,0.9736842105263158,0.9,0.05263157894736842
+wood,hole,SVM supervised (hand),True,0.8421052631578947,0.2,0.0
+wood,hole,RF supervised (hand),True,1.0,0.3,0.0
+wood,hole,SVM supervised (cnn),True,0.9894736842105263,0.9,0.0
+wood,hole,RF supervised (cnn),True,0.9710526315789474,0.9,0.05263157894736842
+wood,liquid,PatchCore,False,1.0,1.0,0.05263157894736842
+wood,liquid,Autoencoder,False,0.8631578947368421,0.0,0.0
+wood,liquid,OC-SVM (hand),False,0.6368421052631579,0.1,0.0
+wood,liquid,IsolationForest (hand),False,0.9315789473684211,0.1,0.0
+wood,liquid,kNN-dist (hand),False,0.8052631578947368,0.0,0.0
+wood,liquid,OC-SVM (cnn),False,1.0,1.0,0.15789473684210525
+wood,liquid,IsolationForest (cnn),False,1.0,1.0,0.05263157894736842
+wood,liquid,kNN-dist (cnn),False,1.0,1.0,0.05263157894736842
+wood,liquid,SVM supervised (hand),True,0.8578947368421053,0.0,0.0
+wood,liquid,RF supervised (hand),True,0.881578947368421,0.0,0.0
+wood,liquid,SVM supervised (cnn),True,1.0,1.0,0.0
+wood,liquid,RF supervised (cnn),True,1.0,1.0,0.0
+wood,scratch,PatchCore,False,0.9774436090225563,0.8571428571428571,0.05263157894736842
+wood,scratch,Autoencoder,False,1.0,0.9523809523809523,0.0
+wood,scratch,OC-SVM (hand),False,0.9072681704260652,0.7142857142857143,0.0
+wood,scratch,IsolationForest (hand),False,0.9949874686716793,0.7619047619047619,0.0
+wood,scratch,kNN-dist (hand),False,0.9699248120300752,0.6666666666666666,0.0
+wood,scratch,OC-SVM (cnn),False,0.9448621553884713,0.8571428571428571,0.15789473684210525
+wood,scratch,IsolationForest (cnn),False,0.9899749373433584,1.0,0.05263157894736842
+wood,scratch,kNN-dist (cnn),False,0.9473684210526316,0.8095238095238095,0.05263157894736842
+wood,scratch,SVM supervised (hand),True,0.7844611528822055,0.23809523809523808,0.0
+wood,scratch,RF supervised (hand),True,0.8546365914786967,0.0,0.0
+wood,scratch,SVM supervised (cnn),True,0.9874686716791979,0.7619047619047619,0.0
+wood,scratch,RF supervised (cnn),True,0.9674185463659148,0.6190476190476191,0.0
