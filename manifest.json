@@ -1,0 +1,40 @@
+{
+ "zips": [
+  {
+   "name": "DefectEye_models_accurate.zip",
+   "sha256": "f00ef4cb0c88ac4f24714e8645f064ba5aaca5249408c8c0eeb2a092f49c5422",
+   "parts": [
+    "DefectEye_models_accurate.zip.part00",
+    "DefectEye_models_accurate.zip.part01",
+    "DefectEye_models_accurate.zip.part02",
+    "DefectEye_models_accurate.zip.part03",
+    "DefectEye_models_accurate.zip.part04",
+    "DefectEye_models_accurate.zip.part05",
+    "DefectEye_models_accurate.zip.part06",
+    "DefectEye_models_accurate.zip.part07"
+   ]
+  },
+  {
+   "name": "DefectEye_models_balanced_fast.zip",
+   "sha256": "3e88bbb542ab93e4358263642e506a95a1d7b7d46ff9783f5e290a0508b90298",
+   "parts": [
+    "DefectEye_models_balanced_fast.zip.part00",
+    "DefectEye_models_balanced_fast.zip.part01",
+    "DefectEye_models_balanced_fast.zip.part02",
+    "DefectEye_models_balanced_fast.zip.part03",
+    "DefectEye_models_balanced_fast.zip.part04",
+    "DefectEye_models_balanced_fast.zip.part05",
+    "DefectEye_models_balanced_fast.zip.part06"
+   ]
+  },
+  {
+   "name": "DefectEye_type_weights.zip",
+   "sha256": "990bf7e6bbe76a89088623b53ef02892c9405812aa63c286bd47cc5d6cf787cb",
+   "parts": [
+    "DefectEye_type_weights.zip.part00",
+    "DefectEye_type_weights.zip.part01",
+    "DefectEye_type_weights.zip.part02"
+   ]
+  }
+ ]
+}
