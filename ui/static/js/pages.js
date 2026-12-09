@@ -61,8 +61,7 @@
     zimg.src = `/static/diagrams/${levels[1][0]}.png`;
     root.append(h("div", { class: "grid" }, h("div", { class: "steps" }, list, view),
       h("div", { class: "card" }, h("div", { class: "row", style: "margin-bottom:10px" }, h("h3", {}, "Architecture diagrams"), h("div", { class: "spacer" }), lvBtns, h("button", { class: "btn", onclick: fit }, "Fit"),
-        h("button", { class: "btn", onclick: () => { z.s *= 1.3; apply(); } }, "+"), h("button", { class: "btn", onclick: () => { z.s /= 1.3; apply(); } }, "−")), zoom,
-        h("div", { class: "faint", style: "font-size:.82em;margin-top:6px" }, "Scroll to zoom, drag to move. Levels 1 and 2 are the overview; levels 3 and 4 go deep. Blue = deep learning, green = classical ML, grey = shared, orange = outputs."))));
+        h("button", { class: "btn", onclick: () => { z.s *= 1.3; apply(); } }, "+"), h("button", { class: "btn", onclick: () => { z.s /= 1.3; apply(); } }, "−")), zoom)));
     show(0); this.fit = fit;
   }, shown() { if (this.fit) requestAnimationFrame(this.fit); } };
 

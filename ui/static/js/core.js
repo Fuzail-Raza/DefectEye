@@ -106,8 +106,9 @@ DE.draw = function (canvas, imgs, res, o) {
 DE.loadImg = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error("picture could not be shown")); i.src = src; });
 
 DE.setStatus = function (text, cls) {
-  document.getElementById("status-text").textContent = text;
-  document.getElementById("status-pill").className = "pill " + (cls || "");
+  const t = document.getElementById("status-text"), p = document.getElementById("status-pill");
+  if (t) t.textContent = text;
+  if (p) p.className = "pill " + (cls || "");
 };
 DE.statusFrom = function (res) {
   const t = res.timing;
@@ -122,7 +123,7 @@ DE.set = function (patch) {
   DE.listeners.forEach((fn) => fn(patch));
 };
 
-DE.TABS = [["inspect", "Inspect"], ["compare", "Compare"], ["dashboard", "Dashboard"], ["how", "How it works"], ["mlvsdl", "ML vs DL"], ["about", "About / honesty"]];
+DE.TABS = [["inspect", "Inspect"], ["compare", "Compare"], ["dashboard", "Dashboard"], ["how", "How it works"], ["mlvsdl", "ML vs DL"]];
 DE.show = function (id) {
   DE.state.tab = id;
   for (const [t] of DE.TABS) {
@@ -153,7 +154,7 @@ DE.start = async function () {
   document.getElementById("btn-presenter").onclick = () => setPresenter(!document.documentElement.classList.contains("presenter"));
   document.addEventListener("keydown", (e) => {
     if (e.target.matches("input, select, textarea") || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.key >= "1" && e.key <= "6") DE.show(DE.TABS[+e.key - 1][0]);
+    if (e.key >= "1" && e.key <= String(DE.TABS.length)) DE.show(DE.TABS[+e.key - 1][0]);
     else if (e.key.toLowerCase() === "p") document.getElementById("btn-presenter").click();
     else if (e.key.toLowerCase() === "t") document.getElementById("btn-theme").click();
     else if (e.key === "Escape") document.getElementById("lightbox").hidden = true;

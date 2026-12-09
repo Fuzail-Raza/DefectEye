@@ -9,13 +9,9 @@ DE.tabs.compare = (function () {
     el.grid = h("div", { class: "grid cmp" });
     el.fps = h("div", { class: "chart", style: "height:210px" });
     root.append(h("div", { class: "grid" },
-      h("div", { class: "card" }, h("div", { class: "row" }, h("h3", {}, "Same image, three operating points"), h("div", { class: "spacer" }), el.src, el.run),
-        h("p", { class: "muted", style: "margin-top:6px" }, "Each operating point has its own memory bank and its own two thresholds. The latency is measured now, on this machine, after a warm-up call; it is not copied from the notebook.")),
-      el.grid,
-      h("div", { class: "card" }, h("h3", {}, "Measured frames per second against the 5 FPS target"), el.fps,
-        h("div", { class: "faint", style: "font-size:.82em" }, "Orange bars: measured in this request (ONNX Runtime CPU). Grey bars: notebook benchmark of the same ONNX files, mean of 5 categories. Balanced was added after seeing the v1/v2 ablation (not pre-registered)."))));
-    chart = DE.chart(el.fps, fpsOption);
-    DE.on((p) => { if ("mode" in p && last) render(); if ("model" in p) { last = null; el.grid.innerHTML = ""; chart.render(); describe(); } });
+      h("div", { class: "card" }, h("div", { class: "row" }, h("h3", {}, "Same image, three operating points"), h("div", { class: "spacer" }), el.src, el.run)),
+      el.grid));
+    DE.on((p) => { if ("mode" in p && last) render(); if ("model" in p) { last = null; el.grid.innerHTML = ""; describe(); } });
     describe();
   }
 
@@ -61,16 +57,9 @@ DE.tabs.compare = (function () {
       const vline = (m) => { const bad = r.verdicts[m] === "DEFECT"; return h("div", { class: "verdict-line row", style: `color:var(--${bad ? "bad" : "good"});font-weight:700;${m === DE.state.mode ? "" : "opacity:.6"}` },
         h("span", { html: (bad ? DE.icon.alert : DE.icon.ok).replace("<svg ", '<svg width="20" height="20" ') }), `${m}: ${r.verdicts[m]}`, h("span", { class: "muted num", style: "font-weight:400" }, `threshold ${f(r.thresholds[m], 3)}`)); };
       const fps = r.fps, nb = DE.meta.ops[op], g = r.ground_truth;
-      card.append(cv, vline("Strict"), vline("Sensitive"),
-        h("dl", { class: "kv" }, h("dt", {}, "Score"), h("dd", {}, f(r.score, 3)),
-          h("dt", {}, "Inference, warm"), h("dd", {}, h("b", {}, r.timing.inference_ms.toFixed(0) + " ms"), ` = ${fps.toFixed(1)} FPS `, h("span", { class: "chip " + (fps >= 5 ? "met" : "notmet") }, fps >= 5 ? "5 FPS MET" : "5 FPS NOT MET")),
-          r.timing.cold_inference_ms ? [h("dt", {}, "First call (warming up)"), h("dd", {}, r.timing.cold_inference_ms.toFixed(0) + " ms")] : [],
-          h("dt", {}, "Notebook benchmark"), h("dd", {}, `${nb.notebook_ms.toFixed(0)} ms = ${nb.notebook_fps.toFixed(2)} FPS (${nb.meets_5fps})`),
-          h("dt", {}, "Model"), h("dd", {}, `${nb.embed_dim}-d, ${Math.round(nb.bank_vectors).toLocaleString()} bank vectors, ${nb.onnx_mb.toFixed(0)} MB`)),
-        g ? h("div", { class: "note " + ((g.label === "defective") === flaggedNow ? "ml" : "bad") }, `Ground truth: ${g.label}` + (g.label === "defective" ? ` (${g.defect_type})` : "") + ` → in ${DE.state.mode} mode: ` + ((g.label === "defective") === flaggedNow ? "correct" : g.label === "defective" ? "MISSED DEFECT" : "FALSE ALARM")) : "");
+      card.append(cv, vline("Strict"), vline("Sensitive"));
       el.grid.append(card);
     }
-    chart.render();
   }
 
   function fpsOption(c) {

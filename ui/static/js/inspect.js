@@ -32,21 +32,17 @@ DE.tabs.inspect = (function () {
       range("Heat-map opacity", 0, 1, 0.01, S.opacity, (v) => (S.opacity = v)),
       range("Before / after", 0, 1, 0.005, S.wipe, (v) => (S.wipe = v)),
       check("Show outline", "outline"), check("Show ground-truth mask (gallery)", "gt"), el.save);
-    const mid = h("div", { class: "card viewer-wrap" }, el.viewer, el.tools, h("div", { class: "faint", style: "font-size:.82em" },
-      "Heat-map colours run from 0.5 x to 1.5 x the Strict threshold. Yellow line: predicted region. Dashed white: ground-truth mask (audience only, never used by the model)."));
+    const mid = h("div", { class: "card viewer-wrap" }, el.viewer, el.tools);
 
     el.verdict = h("div", { class: "verdict" }, h("div", { class: "muted" }, "No image inspected yet."));
     el.gauge = h("div", { class: "chart", style: "height:190px" });
     el.kv = h("dl", { class: "kv" });
     el.gtBox = h("div", {}); el.typeBox = h("div", {}); el.lightBox = h("div", {});
     const right = h("div", { class: "stack" },
-      h("div", { class: "card stack" }, el.verdict, el.gtBox),
-      h("div", { class: "card" }, h("h3", {}, "Score against the threshold"), el.gauge, h("div", { class: "faint", style: "font-size:.82em" }, "Grey bars: scores of the good training images of this material (each scored by a memory bank that did not contain it).")),
-      h("div", { class: "card" }, h("h3", {}, "Defect type ", h("span", { class: "chip dl" }, "DL")), el.typeBox),
-      h("div", { class: "card stack" }, h("h3", {}, "Speed and lighting"), el.kv, el.lightBox));
+      h("div", { class: "card stack" }, el.verdict),
+      h("div", { class: "card" }, h("h3", {}, "Defect type ", h("span", { class: "chip dl" }, "DL")), el.typeBox));
     root.append(h("div", { class: "grid inspect" }, left, mid, right));
 
-    S.gauge = DE.chart(el.gauge, gaugeOption);
     modelOptions(); setSource("samples"); renderSide();
     DE.on((patch) => {
       if ("model" in patch) { el.model.value = DE.state.model; if (S.source === "samples" || S.source === "mine") setSource(DE.state.model.startsWith("own:") ? "mine" : S.source === "mine" ? "samples" : S.source); }
@@ -88,7 +84,7 @@ DE.tabs.inspect = (function () {
       }
     };
     fill();
-    el.srcBody.append(h("label", { class: "field" }, "Ground truth shown on the thumbnails is for the audience", sel), gal, h("div", { class: "faint", style: "font-size:.8em;margin-top:8px" }, data.note));
+    el.srcBody.append(h("label", { class: "field" }, "Ground truth shown on the thumbnails is for the audience", sel), gal);
   }
 
   function fileInput(onFile) {
@@ -193,12 +189,11 @@ DE.tabs.inspect = (function () {
 
   function renderSide() {
     const r = S.res;
-    S.gauge.render();
     if (!r) { el.typeBox.innerHTML = '<div class="muted">Shown after a defect is flagged.</div>'; el.kv.innerHTML = '<dt>Latency</dt><dd>no request yet</dd>'; return; }
     const bad = r.verdict === "DEFECT";
     el.verdict.className = "verdict " + (bad ? "defect" : "good");
     const other = DE.state.mode === "Strict" ? "Sensitive" : "Strict";
-    el.verdict.innerHTML = (bad ? DE.icon.alert : DE.icon.ok) + `<div><div class="v-text">${r.verdict}</div><div class="v-sub">score <b class="num">${f(r.score, 3)}</b> ${bad ? "&gt;" : "&le;"} ${r.mode} threshold <b class="num">${f(r.threshold, 3)}</b><br>${other} mode would say <b>${r.verdicts[other]}</b> (threshold ${f(r.thresholds[other], 3)})</div></div>`;
+    el.verdict.innerHTML = (bad ? DE.icon.alert : DE.icon.ok) + `<div><div class="v-text">${r.verdict}</div></div>`;
     const g = r.ground_truth;
     el.gtBox.innerHTML = "";
     if (g) {
