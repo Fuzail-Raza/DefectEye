@@ -90,9 +90,9 @@ Alternative with git: `git fetch origin models` and `git checkout origin/models 
 
 ### What to try in the app
 
-* **Inspect:** pick a sample from the gallery (35 images are bundled), upload your own photo or use the webcam. You get the verdict, the heat-map, the outline, the defect type and the measured time.
+* **Inspect:** pick a sample from the gallery (35 images are bundled), upload your own photo or use the webcam. You get the verdict, the heat-map, the outline and the defect type.
 * **Compare:** Accurate, Balanced and Fast side by side on the same image.
-* **Dashboard / ML vs DL / How it works / About:** all results, interactive.
+* **Dashboard / How it works / ML vs DL:** all results, interactive.
 * Top bar: operating point, Strict / Sensitive threshold, presenter mode (`P`), dark theme (`T`).
 
 A 5-minute demo click path is in `ui/DEMO_SCRIPT.md`; all app details are in `ui/README.md`.
