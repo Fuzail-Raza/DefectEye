@@ -207,11 +207,8 @@ DE.tabs.inspect = (function () {
     if (!t.available) el.typeBox.append(h("div", { class: "note warn" }, t.message));
     else if (t.skipped) el.typeBox.append(h("div", { class: "muted" }, t.message));
     else {
-      el.typeBox.append(h("div", { class: "chip " + (t.source === "oof" ? "met" : "warn"), style: "margin-bottom:8px;white-space:normal" }, t.label));
       el.typeBox.append(h("div", { class: "row", style: "align-items:flex-start;gap:12px;flex-wrap:nowrap" }, t.crop ? h("img", { src: t.crop, alt: "crop given to the classifier", style: "width:84px;height:84px;border-radius:8px;flex:none" }) : "",
-        h("div", { class: "bars", style: "flex:1" }, t.classes.map((c, i) => h("div", { class: "bar" }, h("span", {}, c), h("div", { class: "track" }, h("div", { class: "fill", style: `width:${(t.probs[i] * 100).toFixed(1)}%` })), h("span", {}, (t.probs[i] * 100).toFixed(0) + " %"))))),
-        h("div", { class: "faint", style: "font-size:.8em;margin-top:8px" }, t.source === "oof" ? t.note
-          : `Cross-validated accuracy on predicted crops: ${f(t.cv_accuracy, 3)} (mean of 5 categories). ` + t.note + ` Classifier time ${t.ms.toFixed(0)} ms (PyTorch CPU).`));
+        h("div", { class: "bars", style: "flex:1" }, t.classes.map((c, i) => h("div", { class: "bar" }, h("span", {}, c), h("div", { class: "track" }, h("div", { class: "fill", style: `width:${(t.probs[i] * 100).toFixed(1)}%` })), h("span", {}, (t.probs[i] * 100).toFixed(0) + " %"))))));
     }
     // speed + lighting
     const tm = r.timing, L = r.lighting, fps = r.fps, nb = r.own ? null : DE.meta.ops[r.op];
