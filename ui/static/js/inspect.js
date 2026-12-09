@@ -235,15 +235,23 @@ DE.tabs.inspect = (function () {
     DE.draw(pic, S.imgs, r, { opacity: S.opacity, wipe: S.wipe, outline: S.outline, gt: S.gt }); x.drawImage(pic, 20, 20);
     const bad = r.verdict === "DEFECT"; let y = 60; const X = 650;
     x.fillStyle = DE.css(bad ? "--bad" : "--good"); x.font = "800 56px Inter, sans-serif"; x.fillText(r.verdict, X, y + 20); y += 70;
-    x.fillStyle = DE.css("--text"); x.font = "500 20px Inter, sans-serif";
-    const g = r.ground_truth, t = r.type;
-    const lines = [`score ${f(r.score, 3)}  ·  ${r.mode} threshold ${f(r.threshold, 3)}`, `model: ${r.own ? r.model.slice(4) + " (own)" : r.model + " · " + r.op_name}`, `image: ${S.input.name}`,
-      `inference ${r.timing.inference_ms.toFixed(0)} ms = ${r.fps.toFixed(1)} FPS (ONNX CPU, ${DE.info.runtime.threads} threads)`,
-      g ? `ground truth: ${g.label}${g.label === "defective" ? " (" + g.defect_type + ")" : ""} → ${g.outcome}` : "ground truth: unknown (uploaded image)",
-      t.available && !t.skipped ? `type: ${t.classes[0]} (${(t.probs[0] * 100).toFixed(0)} %, ${t.source === "oof" ? "out-of-fold, stored" : "all-data model"})` : `type: ${t.message}`,
-      r.lighting.warning ? "LIGHTING WARNING: verdict may come from the light" : "lighting check passed", "", "DefectEye demo · " + new Date().toLocaleString()];
-    for (const ln of lines) { x.fillText(ln, X, y, W - X - 20); y += 34; }
-    x.fillStyle = DE.css("--muted"); x.font = "400 15px Inter, sans-serif"; x.fillText("The model never trained on test images. " + (dark ? "" : ""), X, H - 30, W - X - 20);
+    x.fillStyle = DE.css("--text"); x.font = "500 26px Inter, sans-serif";
+    const t = r.type, own = r.own, material = own ? r.model.slice(4) : r.model;
+    const pct = (v) => Math.round(v * 100) + " %";
+    let lines;
+    if (bad) {
+      const hasType = t && t.available && !t.skipped && t.classes && t.classes.length;
+      lines = [`Model: ${own ? material + " (own)" : material + " · " + r.op_name}`,
+        `Defect type: ${hasType ? t.classes[0].replace(/_/g, " ") : "not available"}`];
+      if (hasType) lines.push(`Confidence: ${pct(t.probs[0])}`);
+    } else {
+      // share of good training images (each scored by a bank that did not contain it) that look less normal than this image
+      const op = own ? "accurate" : r.op;
+      const good = own ? ((DE.info.own[material] || {}).good_scores || []) : ((DE.meta.good_scores[op] || {})[r.model] || []);
+      lines = ["No defect found on this surface.", `Material: ${material}`];
+      if (good.length) lines.push(`Confidence: ${pct(good.filter(v => v > r.score).length / good.length)}`);
+    }
+    for (const ln of lines) { x.fillText(ln, X, y, W - X - 20); y += 44; }
     try {
       const out = await DE.api("/api/export", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ png: c.toDataURL("image/png"), tag: (r.own ? "own" : r.model) + "_" + r.verdict }) });
       DE.toast("Saved to " + out.saved);
